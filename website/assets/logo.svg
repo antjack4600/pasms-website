@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+ <title id="title">Pacific Atlantic School Management System</title>
+ <desc id="desc">A modern PA monogram in navy and blue, crossed by a gold rising arc, with a four-pane window detail and the company name below.</desc>
+ <defs>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#102D55"/>
+ <stop offset="1" stop-color="#071C3B"/>
+ </linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#168ED4"/>
+ <stop offset="1" stop-color="#0862A8"/>
+ </linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0" stop-color="#F6B62D"/>
+ <stop offset="1" stop-color="#E99A16"/>
+ </linearGradient>
+ </defs>
+
+ <!-- PA monogram -->
+ <g>
+ <!-- P -->
+ <path fill="url(#navy)" fill-rule="evenodd" d="M220 90 H410 C510 90 570 148 570 242 C570 336 510 394 410 394 H320 V510 H220 Z
+ M320 190 V294 H405 C447 294 470 276 470 242 C470 208 447 190 405 190 Z"/>
+ <!-- A -->
+ <path fill="url(#blue)" fill-rule="evenodd" d="M625 510 L790 104 Q802 75 828 75 Q854 75 866 104 L1030 510 H908 L878 425 H760 L728 510 Z
+ M796 326 H842 L819 259 Z"/>
+ <!-- Four-pane school/window detail -->
+ <g fill="#0B315B">
+ <rect x="785" y="350" width="31" height="31" rx="2"/>
+ <rect x="827" y="350" width="31" height="31" rx="2"/>
+ <rect x="785" y="392" width="31" height="31" rx="2"/>
+ <rect x="827" y="392" width="31" height="31" rx="2"/>
+ </g>
+ <!-- Gold rising arc crossing the initials -->
+ <path d="M205 475 C390 282 650 188 1080 175 C825 225 530 322 205 475 Z" fill="url(#gold)"/>
+ </g>
+
+ <!-- Wordmark -->
+ <text x="600" y="600" text-anchor="middle" fill="#10264A"
+ font-family="Montserrat, Avenir Next, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.4">Pacific Atlantic</text>
+ <text x="600" y="657" text-anchor="middle" fill="#15528A"
+ font-family="Montserrat, Avenir Next, Arial, sans-serif" font-size="32" font-weight="500" letter-spacing="0.4">School Management System</text>
+</svg>

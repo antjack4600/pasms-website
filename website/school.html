@@ -1,0 +1,56 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your school — Pacific Atlantic School Management System</title><meta name="description" content="Your school dashboard.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><span>Pacific Atlantic School Management System</span></a><a class="btn btn-sm" href="enroll.html">Enroll my school</a></div></nav>
+<main id="main" class="wrap">
+
+<div id="notSignedIn" class="auth" hidden>
+ <h1>Your school</h1>
+ <p>You are not signed in.</p>
+ <p><a class="btn" href="login.html">Log in</a></p>
+</div>
+
+<div id="dashboard" hidden>
+ <section class="band" aria-labelledby="h-school">
+  <h1 id="h-school">Your school</h1>
+  <p class="muted" id="schoolLine"></p>
+  <div class="totals" id="schoolTotals" aria-live="polite"></div>
+ </section>
+
+ <section class="band" aria-labelledby="h-teachers">
+  <h2 id="h-teachers">Teachers</h2>
+  <table class="review"><thead><tr><th>Name</th><th>Subject</th><th>Username</th></tr></thead><tbody id="dashTeachers"></tbody></table>
+ </section>
+
+ <section class="band" aria-labelledby="h-classes">
+  <h2 id="h-classes">Classes</h2>
+  <table class="review"><thead><tr><th>Class</th><th>Grade</th><th>Students</th></tr></thead><tbody id="dashClasses"></tbody></table>
+ </section>
+
+ <section class="band" aria-labelledby="h-students">
+  <h2 id="h-students">Students</h2>
+  <table class="review"><thead><tr><th>Name</th><th>Class</th><th>Username</th></tr></thead><tbody id="dashStudents"></tbody></table>
+ </section>
+
+ <section class="band" aria-labelledby="h-cred">
+  <h2 id="h-cred">Change a username or password</h2>
+  <form id="credForm" class="form" novalidate>
+   <div class="field"><label for="credTarget">Account</label><select id="credTarget"></select></div>
+   <div class="field"><label for="credUser">New username</label><input id="credUser" type="text" autocomplete="off" required></div>
+   <div class="field"><label for="credPass">New password</label><input id="credPass" type="password" autocomplete="new-password" required></div>
+   <button class="btn" type="submit">Save</button>
+  </form>
+  <p class="form-msg" id="credMsg" role="status" aria-live="polite"></p>
+ </section>
+
+ <p><button class="btn ghost" type="button" id="logoutBtn">Log out</button></p>
+</div>
+
+</main>
+<footer class="foot grad-dark"><div class="wrap muted small">© Pacific Atlantic School Management System · local-first · optional trusted backend · no secrets in app</div></footer>
+<script src="auth-config.js"></script>
+<script src="enroll-config.js"></script>
+<script type="module" src="school.js"></script>
+</body></html>

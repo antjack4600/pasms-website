@@ -1,0 +1,146 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Enroll my school — Pacific Atlantic School Management System</title>
+<meta name="description" content="Enroll your school in PASMS for free. Bring your spreadsheets or enter everything manually.">
+<meta name="theme-color" content="#0b1b34"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+ <div class="wrap nav-inner">
+ <a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"> <span>Pacific Atlantic School Management System</span></a>
+ <button class="menu-btn" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">☰</button>
+ <div class="nav-links" id="navlinks">
+ <a href="features.html">Features</a>
+ <a href="downloads.html">Download</a>
+ <a href="contact.html">Contact</a>
+ <a class="nav-link" href="login.html">Log in</a>
+ <a class="btn btn-sm" href="enroll.html">Enroll my school</a>
+ </div>
+ </div>
+</nav>
+
+<header class="hero grad">
+ <div class="wrap hero-copy">
+ <p class="eyebrow">School enrollment</p>
+ <h1>Enroll my school</h1>
+ <p class="tag"><strong>Free to enroll.</strong> Bring your spreadsheets and PASMS enrolls your school, teachers and students for you — or type everything in yourself. You review and fix anything before it is submitted.</p>
+ </div>
+</header>
+
+<main id="main" class="wrap">
+
+<!-- 1. School + school account -->
+<section class="band" aria-labelledby="h-school">
+ <h2 id="h-school">1. Your school</h2>
+ <p class="lead">The school account is the account that manages your school. Its username is your school name followed by your city.</p>
+ <div class="row2">
+  <div class="field"><label for="schoolName">School name</label><input id="schoolName" name="schoolName" type="text" autocomplete="organization" placeholder="Stardom" required></div>
+  <div class="field"><label for="city">City</label><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Yangon" required></div>
+ </div>
+ <p class="hint">School account username: <strong id="usernamePreview">—</strong></p>
+ <div class="row2">
+  <div class="field"><label for="password">Create a password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required></div>
+  <div class="field"><label for="password2">Confirm password</label><input id="password2" name="password2" type="password" autocomplete="new-password" required></div>
+ </div>
+ <p class="form-msg" id="passwordMsg" role="status" aria-live="polite"></p>
+</section>
+
+<!-- 2. Method -->
+<section class="band" aria-labelledby="h-method">
+ <h2 id="h-method">2. How do you want to enroll?</h2>
+ <div class="choices" role="radiogroup" aria-labelledby="h-method">
+  <button type="button" class="choice" id="chooseSpreadsheets" role="radio" aria-checked="false">
+   <h3>Enroll with spreadsheets</h3>
+   <p>Upload the spreadsheets you already use. PASMS reads them, enrolls your school, teachers and students, then shows you the totals to review and correct.</p>
+  </button>
+  <button type="button" class="choice" id="chooseManual" role="radio" aria-checked="false">
+   <h3>Enter information manually</h3>
+   <p>Type in your teachers, classes and students yourself. Best for small schools or when you have no spreadsheets.</p>
+  </button>
+ </div>
+</section>
+
+<!-- 3a. Spreadsheets -->
+<section class="band" id="spreadsheetPanel" aria-labelledby="h-sheets" hidden>
+ <h2 id="h-sheets">3. Spreadsheet enrollment</h2>
+ <p class="lead">Choose the folder that holds your <em>Grading System</em> and <em>Progress Report</em> spreadsheets (one workbook per student), or pick individual <code>.xlsx</code> files.</p>
+ <label class="drop">
+  <strong>Choose a folder</strong>
+  <input id="folderInput" type="file" webkitdirectory multiple>
+ </label>
+ <label class="drop">
+  <strong>…or choose files</strong>
+  <input id="filesInput" type="file" accept=".xlsx,.xlsm,.csv" multiple>
+ </label>
+ <p class="form-msg" id="parseMsg" role="status" aria-live="polite"></p>
+ <button type="button" class="btn" id="analyzeBtn">Analyze spreadsheets</button>
+</section>
+
+<!-- 3b. Manual -->
+<section class="band" id="manualPanel" aria-labelledby="h-manual" hidden>
+ <h2 id="h-manual">3. Enter information manually</h2>
+
+ <h3>Teachers</h3>
+ <table class="review"><thead><tr><th>Name</th><th>Subject</th><th></th></tr></thead><tbody id="manualTeachers"></tbody></table>
+ <button type="button" class="btn ghost btn-sm row-add" id="addTeacher">Add teacher</button>
+
+ <h3>Classes</h3>
+ <table class="review"><thead><tr><th>Class name</th><th>Grade level</th><th>Teacher</th><th></th></tr></thead><tbody id="manualClasses"></tbody></table>
+ <button type="button" class="btn ghost btn-sm row-add" id="addClass">Add class</button>
+
+ <h3>Students</h3>
+ <table class="review"><thead><tr><th>Name</th><th>Class</th><th></th></tr></thead><tbody id="manualStudents"></tbody></table>
+ <button type="button" class="btn ghost btn-sm row-add" id="addStudent">Add student</button>
+
+ <p class="form-msg" id="manualMsg" role="status" aria-live="polite"></p>
+ <button type="button" class="btn" id="reviewManualBtn">Review enrollment</button>
+</section>
+
+<!-- 4. Review -->
+<section class="band" id="reviewPanel" aria-labelledby="h-review" hidden>
+ <h2 id="h-review">4. Review</h2>
+ <p class="lead">These are the totals PASMS read. Fix anything missing or incorrect, then continue.</p>
+ <div class="totals" id="totals" aria-live="polite"></div>
+ <ul class="issues" id="issues"></ul>
+
+ <h3>Teachers</h3>
+ <table class="review"><thead><tr><th>Name</th><th>Subject</th></tr></thead><tbody id="reviewTeachers"></tbody></table>
+
+ <h3>Classes</h3>
+ <table class="review"><thead><tr><th>Class</th><th>Grade</th><th>Homeroom teacher</th></tr></thead><tbody id="reviewClasses"></tbody></table>
+
+ <h3>Students</h3>
+ <table class="review"><thead><tr><th>Name</th><th>Class</th></tr></thead><tbody id="reviewStudents"></tbody></table>
+
+ <button type="button" class="btn" id="finishBtn">Continue</button>
+</section>
+
+<!-- 5. Finish -->
+<section class="band" id="finishPanel" aria-labelledby="h-finish" hidden>
+ <h2 id="h-finish">5. Finish</h2>
+ <div id="finishSummary"></div>
+ <p class="form-msg" id="backendNote" role="status"></p>
+ <button type="button" class="btn" id="requestBtn">Create enrollment request</button>
+ <div id="requestOut"></div>
+</section>
+
+</main>
+
+<footer class="foot grad-dark">
+ <div class="wrap foot-grid">
+ <div><strong>Pacific Atlantic School Management System</strong><p class="muted">Separate school management app. Not affiliated with any other product.</p></div>
+ <nav aria-label="Footer"><a href="features.html">Features</a><a href="downloads.html">Download</a><a href="login.html">Log in</a><a href="enroll.html">Enroll my school</a><a href="contact.html">Contact</a><a href="app.html">Use online</a></nav>
+ </div>
+ <div class="wrap muted small">© Pacific Atlantic School Management System · local-first · optional trusted backend · no secrets in app</div>
+</footer>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="enroll-config.js"></script>
+<script type="module" src="enroll.js"></script>
+</body></html>

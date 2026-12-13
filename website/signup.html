@@ -1,0 +1,22 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — Pacific Atlantic School Management System</title><meta name="description" content="Create your account.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><span>Pacific Atlantic School Management System</span></a><a class="btn btn-sm" href="login.html">Log in</a></div></nav>
+<main id="main" class="wrap"><div class="auth">
+<h1>Create your account</h1><p class="muted">Start on the free tier. No card to start.</p>
+<form id="signupForm" class="form" novalidate>
+<div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="su-pass">Password</label><input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="field"><label for="su-role">Role</label><select id="su-role" name="role"><option value="admin">School admin</option><option value="teacher">Teacher</option><option value="student">Student</option><option value="parent">Parent</option></select></div>
+<button class="btn" type="submit">Sign up free</button>
+</form>
+<p class="form-msg" id="signupMsg" role="status" aria-live="polite"></p>
+<p class="auth-alt">Already have an account? <a href="login.html">Log in</a> · <a href="profile.html">Create a profile</a></p>
+</div></main>
+<script src="site.js"></script>
+<script>
+(function(){var f=document.getElementById('signupForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('signupMsg');m.textContent='Account creation requires a trusted backend (Firebase Auth + separate project) wired in; no secrets are stored on this page. UI verified.';});})();
+</script></body></html>

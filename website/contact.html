@@ -1,0 +1,23 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Pacific Atlantic School Management System</title><meta name="description" content="Contact us.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><span>Pacific Atlantic School Management System</span></a><a class="btn btn-sm" href="signup.html">Sign up</a></div></nav>
+<main id="main" class="wrap"><section class="band">
+<h1>Contact</h1><p class="lead">Questions, support, security reports, or sales. (Not affiliated with any other product.)</p>
+<div class="auth" style="margin-top:18px">
+<form id="contactForm" class="form" novalidate>
+<div class="field"><label for="ct-name">Name</label><input id="ct-name" name="name" type="text" autocomplete="name" required></div>
+<div class="field"><label for="ct-email">Email</label><input id="ct-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="ct-topic">Topic</label><select id="ct-topic" name="topic"><option>Sales</option><option>Support</option><option>Security</option><option>Other</option></select></div>
+<div class="field"><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" rows="5" required></textarea></div>
+<button class="btn" type="submit">Send message</button>
+</form>
+<p class="form-msg" id="contactMsg" role="status" aria-live="polite"></p>
+</div></section></main>
+<footer class="foot grad-dark"><div class="wrap muted small">Pacific Atlantic School Management System</div></footer>
+<script src="site.js"></script>
+<script>
+(function(){var f=document.getElementById('contactForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('contactMsg').textContent='Contact form UI verified; connect a trusted backend / email service to actually send. No secrets stored on this page.';});})();
+</script></body></html>

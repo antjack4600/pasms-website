@@ -1,0 +1,28 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your profile — Pacific Atlantic School Management System</title><meta name="description" content="Create or edit your profile.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><span>Pacific Atlantic School Management System</span></a><a href="school.html" class="btn btn-sm">Your school</a></div></nav>
+<main id="main" class="wrap"><div class="auth">
+<h1>Your profile</h1>
+<p class="muted">Optional information about you. Your name, role and username are managed by your school account.</p>
+
+<p id="signInNote" class="form-msg" hidden>You are not signed in. <a href="login.html">Log in</a> to edit your profile.</p>
+
+<form id="profileForm" class="form" novalidate hidden>
+<div class="field"><label for="pf-birthday">Birthday</label><input id="pf-birthday" name="birthday" type="date"></div>
+<div class="field"><label for="pf-photo">Photo URL</label><input id="pf-photo" name="photo_url" type="url" placeholder="https://…"></div>
+<div class="field"><label for="pf-birthplace">Birthplace</label><input id="pf-birthplace" name="birthplace" type="text"></div>
+<div class="field"><label for="pf-city">Current city</label><input id="pf-city" name="current_city" type="text"></div>
+<div class="field"><label for="pf-education">Education</label><input id="pf-education" name="education" type="text"></div>
+<div class="field"><label for="pf-school-history">School history</label><input id="pf-school-history" name="school_history" type="text"></div>
+<div class="field"><label for="pf-bio">About you</label><textarea id="pf-bio" name="bio" rows="4"></textarea></div>
+<button class="btn" type="submit">Save profile</button>
+</form>
+<p class="form-msg" id="profileMsg" role="status" aria-live="polite"></p>
+</div></main>
+<script src="auth-config.js"></script>
+<script src="enroll-config.js"></script>
+<script type="module" src="profile.js"></script>
+</body></html>

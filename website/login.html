@@ -1,0 +1,25 @@
+<!doctype html><html lang="en" data-type="software" data-site-kind="software"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in — Pacific Atlantic School Management System</title><meta name="description" content="Log in to your school account.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><div class="wrap nav-inner"><a class="brand" href="index.html"><img class="logo" src="assets/logo.svg" alt="" width="36" height="36"><span>Pacific Atlantic School Management System</span></a><a class="btn btn-sm" href="enroll.html">Enroll my school</a></div></nav>
+<main id="main" class="wrap"><div class="auth">
+<h1>Log in</h1>
+<form id="loginForm" class="form" novalidate>
+<div class="field"><label for="li-user">School username</label><input id="li-user" name="username" type="text" autocomplete="username" required></div>
+<div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit">Log in</button>
+</form>
+<p class="form-msg" id="loginMsg" role="status" aria-live="polite"></p>
+<div id="sessionOut" hidden>
+<p>Signed in as <strong id="sessionName"></strong>.</p>
+<p><a class="btn" id="dashboardLink" href="school.html" hidden>Open your school dashboard</a></p>
+<button class="btn ghost" type="button" id="logoutBtn">Log out</button>
+</div>
+<p class="auth-alt">No account? <a href="enroll.html">Enroll your school</a></p>
+</div></main>
+<script src="site.js"></script>
+<script src="auth-config.js"></script>
+<script type="module" src="login.js"></script>
+</body></html>
